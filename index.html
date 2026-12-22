@@ -254,7 +254,56 @@
             .hero { min-height: 72vh; }
             #vanmap { height: 320px; }
             .card img { height: 240px; }
+            .xmas-open { grid-template-columns: 1fr; }
         }
+
+        .xmas {
+            background: linear-gradient(180deg, #8d1c24 0%, #5c1016 100%);
+            color: #fff8ea;
+            border-bottom: 4px solid var(--gold);
+            padding: 28px 0 32px;
+        }
+        .xmas-kicker {
+            color: #f0d56a;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-size: .9rem;
+            margin-bottom: 8px;
+        }
+        .xmas h2 {
+            font-size: clamp(2rem, 5.2vw, 3.4rem);
+            color: #fff;
+            line-height: 1.05;
+            margin: 0 0 16px;
+            max-width: 18ch;
+        }
+        .xmas-open {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 0 0 16px;
+        }
+        .xmas-day {
+            background: rgba(0,0,0,.22);
+            border: 1px solid rgba(240,213,106,.5);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+        .xmas-day strong {
+            display: block;
+            font-family: Fraunces, Georgia, serif;
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            color: #f0d56a;
+            font-weight: 700;
+        }
+        .xmas-day span { display: block; font-size: 1.08rem; margin-top: 4px; }
+        .xmas-back {
+            font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+            font-weight: 700;
+            max-width: 42rem;
+        }
+
         .cod-ticker { padding: 28px 0 0; }
         .cod-box {
             display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -284,6 +333,24 @@
             </nav>
         </div>
     </header>
+
+    <section class="xmas" id="xmas">
+        <div class="wrap">
+            <p class="xmas-kicker">Christmas hours</p>
+            <h2>Open as normal on the 23rd and 24th</h2>
+            <div class="xmas-open">
+                <div class="xmas-day">
+                    <strong>Wednesday 23 December</strong>
+                    <span>Rashes Green, Toftwood · 4pm–6pm</span>
+                </div>
+                <div class="xmas-day">
+                    <strong>Thursday 24 December</strong>
+                    <span>Swanton Morley Village Hall · 4pm–7:30pm</span>
+                </div>
+            </div>
+            <p class="xmas-back">Then we are closed. Back Wednesday 6 January, and business as usual for the rest of the year.</p>
+        </div>
+    </section>
 
     <section class="hero">
         <div class="wrap hero-copy">
@@ -683,6 +750,15 @@
                 showRing(today);
             }).catch(function () {});
         })();
+    </script>
+
+    <script>
+      (function () {
+        if (Date.now() >= new Date(2027, 0, 7).getTime()) {
+          var el = document.getElementById("xmas");
+          if (el) el.remove();
+        }
+      })();
     </script>
 </body>
 </html>

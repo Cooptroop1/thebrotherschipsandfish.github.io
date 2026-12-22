@@ -337,11 +337,12 @@
     <section class="xmas" id="xmas">
         <div class="wrap">
             <p class="xmas-kicker">Christmas hours</p>
-            <h2>Open as normal on the 23rd and 24th</h2>
+            <h2>Open on the 23rd and 24th</h2>
             <div class="xmas-open">
                 <div class="xmas-day">
                     <strong>Wednesday 23 December</strong>
-                    <span>Rashes Green, Toftwood · 4pm–6pm</span>
+                    <span>Rashes Green, Toftwood · 4pm–7pm</span>
+                    <span>Extra hour, because there is no Friday.</span>
                 </div>
                 <div class="xmas-day">
                     <strong>Thursday 24 December</strong>
@@ -558,6 +559,7 @@
                         <h3>Rashes Green, Toftwood</h3>
                         <p>Dereham, NR19 1JG</p>
                         <p id="time-Wednesday">16:00–18:00</p>
+                        <p><strong style="color:#e8c96a">23 December: extra hour, open until 7pm.</strong> No Friday this week.</p>
                     </article>
                     <article class="stop" data-stop="thu">
                         <p class="day">Thursday</p>
@@ -683,7 +685,8 @@
             var markers = {};
             stops.forEach(function (stop) {
                 var link = "https://www.google.com/maps/dir/?api=1&destination=" + stop.lat + "," + stop.lon;
-                var html = '<div class="van-pop"><b>' + stop.day + '</b><br>' + stop.name + '<br>' + stop.address + '<br>' + stop.time + '<br><a href="' + link + '" target="_blank" rel="noopener">Directions</a></div>';
+                var extra = stop.id === 'wed' ? '<br>23 December: extra hour until 7pm' : '';
+                var html = '<div class="van-pop"><b>' + stop.day + '</b><br>' + stop.name + '<br>' + stop.address + '<br>' + stop.time + extra + '<br><a href="' + link + '" target="_blank" rel="noopener">Directions</a></div>';
                 markers[stop.id] = L.marker([stop.lat, stop.lon], { icon: icon }).addTo(map).bindPopup(html);
             });
             map.fitBounds(stops.map(function (stop) { return [stop.lat, stop.lon]; }), { padding: [36, 36] });
@@ -711,7 +714,8 @@
                     const heading = document.querySelector("[data-stop='" + stop.id + "'] h3");
                     if (heading && places && places[stop.day]) heading.textContent = places[stop.day];
                     const link = "https://www.google.com/maps/dir/?api=1&destination=" + stop.lat + "," + stop.lon;
-                    markers[stop.id].setPopupContent('<div class="van-pop"><b>' + stop.day + '</b><br>' + name + '<br>' + stop.address + '<br>' + time + '<br><a href="' + link + '" target="_blank" rel="noopener">Directions</a></div>');
+                    var extra = stop.id === 'wed' ? '<br>23 December: extra hour until 7pm' : '';
+                    markers[stop.id].setPopupContent('<div class="van-pop"><b>' + stop.day + '</b><br>' + name + '<br>' + stop.address + '<br>' + time + extra + '<br><a href="' + link + '" target="_blank" rel="noopener">Directions</a></div>');
                 });
             }).catch(function () {});
             var pins = { Wednesday: [52.6679644, 0.9489703], Thursday: [52.7133017, 0.9819041], Friday: [52.676854, 0.956835] };

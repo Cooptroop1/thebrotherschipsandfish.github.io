@@ -172,6 +172,11 @@
                     button.onclick = () => setStatus(order.id, NEXT[order.status], order.slot);
                     actions.appendChild(button);
                 }
+                const reprint = document.createElement("button");
+                reprint.type = "button";
+                reprint.textContent = "Reprint";
+                reprint.onclick = () => sendReprint(order);
+                actions.appendChild(reprint);
                 const cancel = document.createElement("button");
                 cancel.type = "button";
                 cancel.textContent = "Cancel";
@@ -180,6 +185,28 @@
                 card.appendChild(actions);
                 list.appendChild(card);
             });
+        }
+        async function sendReprint(order) {
+            const cfg = window.ORDER_CONFIG || {};
+            const session = (await client().auth.getSession()).data.session;
+            if (!cfg.payUrl || !session) {
+                document.getElementById("note").textContent = "Log in again, then press Reprint.";
+                return;
+            }
+            document.getElementById("note").textContent = "Sending the reprint...";
+            try {
+                const res = await fetch(cfg.payUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+                    body: JSON.stringify({ action: "reprint", session_id: order.id, slot: order.slot, name: order.name })
+                });
+                const data = await res.json();
+                document.getElementById("note").textContent = data.ok
+                    ? "Reprint sent. It prints on the till in about half a minute if the shift is open and the printer is on."
+                    : (data.error || "Could not send the reprint.");
+            } catch (err) {
+                document.getElementById("note").textContent = "Could not send the reprint.";
+            }
         }
         async function setStatus(id, status, slot) {
             if (String(id).indexOf("stripe:") === 0) {
